@@ -52,9 +52,11 @@ except:
 inputs = base_model.input
 features = base_model.output
 
-x = Dense(512, activation='relu', name='ft_feature_dense1')(features)
-x = LayerNormalization(name='ft_feature_norm1')(x)
-x = Dense(256, activation='relu', name='ft_feature_dense2')(x)
+x = Dense(512, activation='relu', name='ft_dense1')(base_features)
+x = Dropout(0.3, name='ft_dropout1')(x)
+x = LayerNormalization(name='ft_norm1')(x)
+x = Dense(256, activation='relu', name='ft_dense2')(x)
+x = Dropout(0.2, name='ft_dropout2')(x)
 refined_features = LayerNormalization(name='ft_feature_norm2')(x)
 
 finetune_model = keras.Model(inputs=inputs, outputs=refined_features, 
